@@ -121,14 +121,14 @@ export const PORTFOLIO_ITEMS = [
     title: 'LandMarkPK',
     subtitle: 'Website',
     category: 'website',
-    thumb: './img/portfolio/landmarkpk-thumb.png',
+    thumb: './img/portfolio/landmarkpk-thumb.jpg',
     client: 'khan yousafzai',
     websiteLabel: 'www.landmarkpk.com',
     websiteUrl: 'https://pakproperty-wehz.vercel.app',
     description:
       'Pakistan next-generation real estate marketplace. Explore thousands of verified residential and commercial properties, plots, luxury bungalows, and high-rise apartments across Islamabad, Lahore, Karachi, Rawalpindi, and all major cities.',
     images: [
-      './img/single-work/landmarkpk-homepage.png',
+      './img/single-work/landmarkpk-homepage.jpg',
     ],
   },
   {
