@@ -1,5 +1,5 @@
 import { Briefcase, FileText, Home, Mail, Menu, User, X } from 'lucide-react';
-import { InstagramIcon, LinkedInIcon, SkypeIcon, WhatsAppIcon } from './Icons';
+import { GithubIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from './Icons';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', icon: Home },
@@ -101,13 +101,13 @@ export default function Sidebar({ activeSection, onSelect, mobileOpen, setMobile
           <ul className="flex items-center justify-center gap-3.5 mb-3">
             <li>
               <a
-                href="skype:muhammad.hashir83"
+                href="https://github.com/hashirm"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Skype"
                 className="text-[#777777] hover:text-[var(--accent)] transition-colors"
               >
-                <SkypeIcon className="w-[17px] h-[17px]" />
+                <GithubIcon className="w-[17px] h-[17px]" />
               </a>
             </li>
             <li>
@@ -134,7 +134,7 @@ export default function Sidebar({ activeSection, onSelect, mobileOpen, setMobile
             </li>
             <li>
               <a
-                href="https://instagram.com/m_hashir_12?igshid=NTc4MTIwNjQ2YQ=="
+                href="https://www.behance.net/ui_designer123"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
