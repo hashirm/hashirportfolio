@@ -1,21 +1,75 @@
 import { useState } from 'react';
 import { Mail, MapPin, Phone, Send } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
+
+const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/muhammadhashir752@gmail.com';
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function ContactSection() {
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', message: '', honey: '' });
   const [status, setStatus] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+    if (submitting) return;
+
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const message = form.message.trim();
+
+    if (!name || !email || !message) {
       setStatus({ type: 'error', text: 'Please fill out all fields before sending.' });
       return;
     }
 
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${form.name}`);
-    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
-    window.location.href = `mailto:muhammadhashir752@gmail.com?subject=${subject}&body=${body}`;
-    setStatus({ type: 'success', text: 'Opening your email client to send the message!' });
+    if (!EMAIL_REGEX.test(email)) {
+      setStatus({ type: 'error', text: 'Please enter a valid email address.' });
+      return;
+    }
+
+    setSubmitting(true);
+    setStatus(null);
+
+    try {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _replyto: email,
+          _subject: `New Portfolio Message from ${name}`,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: form.honey,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'Failed to send message.');
+      }
+
+      setForm({ name: '', email: '', message: '', honey: '' });
+      setStatus({
+        type: 'success',
+        text: 'Thank you! Your message has been sent successfully.',
+      });
+      trackEvent('contact_form_submit', { status: 'success' });
+    } catch {
+      setStatus({
+        type: 'error',
+        text: 'Could not send right now. Please try again or email muhammadhashir752@gmail.com directly.',
+      });
+      trackEvent('contact_form_submit', { status: 'error' });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -36,6 +90,17 @@ export default function ContactSection() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+            {/* Hidden honeypot field for spam protection */}
+            <input
+              type="text"
+              name="_honey"
+              value={form.honey}
+              onChange={(e) => setForm({ ...form, honey: e.target.value })}
+              tabIndex={-1}
+              autoComplete="off"
+              className="hidden"
+              aria-hidden="true"
+            />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
                 <label htmlFor="cf-name" className="mb-1.5 block text-[13px] font-medium text-[#cccccc]">
@@ -91,8 +156,12 @@ export default function ContactSection() {
             )}
 
             <div className="text-center pt-2">
-              <button type="submit" className="btn-watson">
-                Send Message
+              <button
+                type="submit"
+                disabled={submitting}
+                className="btn-watson disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                {submitting ? 'Sending...' : 'Send Message'}
               </button>
             </div>
           </form>
