@@ -3,6 +3,7 @@ import Sidebar from './components/Sidebar';
 import ThemeOptions from './components/ThemeOptions';
 import HomeSection from './components/HomeSection';
 import { THEME_COLORS } from './data/portfolioData';
+import { trackPageView } from './utils/analytics';
 
 // Code-split off-tab sections for fast initial load, prefetched once idle
 const loadAbout = () => import('./components/AboutSection');
@@ -85,6 +86,10 @@ export default function App() {
     },
     [activeSection]
   );
+
+  useEffect(() => {
+    trackPageView(activeSection);
+  }, [activeSection]);
 
   useEffect(() => {
     const onHashChange = () => transitionTo(getInitialSection());
