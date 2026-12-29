@@ -117,6 +117,20 @@ export const DESIGN_SKILLS = [
 
 export const PORTFOLIO_ITEMS = [
   {
+    id:'easypdftoolsonline',
+    title:'EasyPdfToolsOnline',
+    subtitle:'Website',
+    category:'Website',
+    thumb:'./img/portfolio/easypdf-thumbnail.jpeg',
+    client:'',
+    websiteLabel:"www.easypdftoolsonline.com",
+    websiteUrl:'https://www.easypdftoolsonline.com',
+    description:"Modern Responsive Architecture: Built for fast client-side responsiveness, SEO-structured landing pages, and clean dark/light visual hierarchy without forcing account signups.",
+    images:[
+      './img/single-work/easypdf-thumbnail.jpeg'
+    ],
+  },
+  {
     id: 'landmarkpk',
     title: 'LandMarkPK',
     subtitle: 'Website',
