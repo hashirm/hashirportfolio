@@ -120,7 +120,7 @@ export const PORTFOLIO_ITEMS = [
     id:'easypdftoolsonline',
     title:'EasyPdfToolsOnline',
     subtitle:'Website',
-    category:'Website',
+    category:'website',
     thumb:'./img/portfolio/easypdf-thumbnail.jpeg',
     client:'',
     websiteLabel:"www.easypdftoolsonline.com",
